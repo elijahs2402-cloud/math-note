@@ -362,7 +362,8 @@ table.toc td.l { width: 40mm; color: #777; font-size: 9.5pt; text-align: right; 
 .stage { text-align: center; }
 .stage svg text { font-family: 'Noto Sans CJK KR', sans-serif; }
 .cap { font-size: 9.5pt; color: #333; line-height: 1.5; margin-top: 1mm; }
-.arr { color: #1d6b4f; font-size: 14pt; margin-bottom: 7mm; }
+.stages .stage .cap { min-height: 3em; }
+.arr { color: #1d6b4f; font-size: 14pt; margin-bottom: 11mm; }
 .bignum { font-size: 15pt; padding: 2mm 3mm; }
 .ga { border-bottom: 3px solid #e69500; padding: 0 1mm; }
 .na { border-bottom: 3px solid #3f78b5; padding: 0 1mm; }
@@ -393,7 +394,7 @@ table.vm.wrong td.hi { color: #c0392b; }
 .answers { break-before: page; }
 .answers h2 { font-size: 16pt; border-bottom: 2.5px solid #1d6b4f; padding-bottom: 2.5mm; margin: 0 0 4mm; }
 .answers .cols { columns: 2; column-gap: 8mm; }
-.ag { break-inside: avoid; margin-bottom: 7mm; }
+.ag { break-inside: avoid; margin-bottom: 11mm; }
 .ag .h { font-weight: bold; color: #1d6b4f; margin-bottom: 1mm; }
 .ag .items { line-height: 2.1; font-size: 10.5pt; padding-left: 4mm; }
 """
