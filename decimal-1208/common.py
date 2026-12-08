@@ -419,7 +419,7 @@ def _rng(a, b):
     return eqbox(f"{a} {LT} {BOX} {LT} {b}")
 
 
-# 워크시트: 틀린 문제마다 비슷한 문제 4개 (원 번호, 문제, 단위(None이면 답 칸 없음), 정답, 한 줄 풀이)
+# 워크시트 후보: 틀린 문제마다 비슷한 문제 4개(이 중 2개를 씀) (원 번호, 문제, 단위(None이면 답 칸 없음), 정답, 한 줄 풀이)
 SIMILAR = [
     (1, "한 달에 0.8 cm씩 자라는 식물이 있습니다. 지금 줄기의 길이가 20 cm일 때, 1년 후 줄기의 길이는 몇 cm인지 구하시오.",
      "cm", "29.6 cm", f"0.8 {X} 12 = 9.6, 20 {P} 9.6 = 29.6"),
@@ -535,6 +535,11 @@ SIMILAR = [
      "", "71", "70.4 < □ < 72"),
 ]
 
+# 사용자 요청(12/8): 문제마다 2개씩만 남긴다. 고른 것의 위치(0~3).
+KEEP = {6: (0, 2), 7: (0, 2), 23: (0, 3), 25: (0, 2)}
+SIMILAR_ALL = SIMILAR
+SIMILAR = [s for n in WRONG for i, s in enumerate([x for x in SIMILAR_ALL if x[0] == n]) if i in KEEP.get(n, (0, 1))]
+
 
 def check_new():
     f = F
@@ -587,7 +592,8 @@ def check_new():
     # 학생 오답 재현
     assert 293 * f("2.5") * 14 == 10255 and 48 * 7 == 336 and f("4.19") * f("1.85") == f("7.7515")
     assert [p["n"] for p in PROBS] == WRONG
-    assert [s[0] for s in SIMILAR] == [n for n in WRONG for _ in range(4)]
+    assert [s[0] for s in SIMILAR_ALL] == [n for n in WRONG for _ in range(4)]
+    assert [s[0] for s in SIMILAR] == [n for n in WRONG for _ in range(2)]
 
 
 BASE_CSS = f"""

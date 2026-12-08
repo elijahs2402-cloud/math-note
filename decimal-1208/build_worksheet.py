@@ -1,4 +1,4 @@
-"""워크시트: 오답노트 14문제마다 비슷한 문제 4개씩(56문제, 한 쪽에 6문제).
+"""워크시트: 오답노트 14문제마다 비슷한 문제 2개씩(28문제, 한 쪽에 6문제).
 
 python3 build_worksheet.py  ->  worksheet.html
 node ../render_pdf.js worksheet.html worksheet.pdf nofooter
